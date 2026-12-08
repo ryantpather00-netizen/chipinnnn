@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.models import User
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import Profile
+from .models import Profile, Transaction
 
 class ProfileInline(admin.StackedInline):
     model = Profile
@@ -25,3 +25,7 @@ class ProfileAdmin(admin.ModelAdmin):
     def user_first_name(self, obj): return obj.user.first_name
     def user_last_name(self, obj): return obj.user.last_name
     def user_email(self, obj): return obj.user.email
+
+@admin.register(Transaction)
+class TransactionAdmin(admin.ModelAdmin):
+    list_display = ('user', 'amount', 'description', 'created_at')
